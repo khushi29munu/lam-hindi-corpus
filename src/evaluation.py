@@ -1,41 +1,23 @@
 import random
-
 from src.normalizer import comparison_key
 
 
 def create_eval_set(documents, eval_size=200, seed=42):
-    """
-    Create a reproducible evaluation set.
-
-    Returns:
-        training_documents, evaluation_documents
-    """
-
     valid_documents = [
         document for document in documents
         if comparison_key(document.get("text", ""))
     ]
 
     if len(valid_documents) <= eval_size:
-        raise ValueError(
-            "Not enough documents to create a separate evaluation set."
-        )
+        raise ValueError("Not enough documents to create a separate evaluation set.")
 
     shuffled = list(valid_documents)
-
     random.Random(seed).shuffle(shuffled)
 
-    evaluation_documents = shuffled[:eval_size]
-    training_documents = shuffled[eval_size:]
-
-    return training_documents, evaluation_documents
+    return shuffled[eval_size:], shuffled[:eval_size]
 
 
 def check_contamination(training_documents, evaluation_documents):
-    """
-    Find exact normalized-text overlap between training and evaluation.
-    """
-
     training_keys = {
         comparison_key(document.get("text", ""))
         for document in training_documents
@@ -45,12 +27,10 @@ def check_contamination(training_documents, evaluation_documents):
 
     for document in evaluation_documents:
         key = comparison_key(document.get("text", ""))
-
         if key and key in training_keys:
             contaminated.append(document)
 
     return contaminated
-
 
 
 def check_cross_script_contamination(
@@ -58,13 +38,16 @@ def check_cross_script_contamination(
     evaluation_documents,
     threshold=0.85
 ):
-    """Find possible Hindi/Hinglish overlap across train and evaluation."""
-
     from difflib import SequenceMatcher
     from indic_transliteration import sanscript
 
     def compare_groups(hindi_documents, hinglish_documents):
         matches = []
+
+        hinglish_keys = [
+            (doc, comparison_key(doc["text"]))
+            for doc in hinglish_documents
+        ]
 
         for hindi_doc in hindi_documents:
             converted = sanscript.transliterate(
@@ -74,10 +57,21 @@ def check_cross_script_contamination(
             )
             hindi_key = comparison_key(converted)
 
-            for hinglish_doc in hinglish_documents:
-                hinglish_key = comparison_key(hinglish_doc["text"])
+            if not hindi_key:
+                continue
+
+            for hinglish_doc, hinglish_key in hinglish_keys:
+                if not hinglish_key:
+                    continue
+
+                max_length = max(len(hindi_key), len(hinglish_key))
+                min_length = min(len(hindi_key), len(hinglish_key))
+
+                if min_length / max_length < threshold:
+                    continue
+
                 similarity = SequenceMatcher(
-                    None, hindi_key, hinglish_key
+                    None, hindi_key, hinglish_key, autojunk=True
                 ).ratio()
 
                 if similarity >= threshold:

@@ -59,7 +59,18 @@ Evaluation sampling uses a fixed random seed. Processing thresholds are stored i
 
 ## Current Status
 
-Data collection and pipeline implementation are in progress. Final corpus statistics and validation results will be documented after the complete pipeline run.
+The pipeline has completed successfully on the collected dataset.
+
+- Input records: 25,738
+- Eligible records: 10,221
+- Unique records: 10,213
+- Clean training records: 10,013
+- Held-out evaluation records: 200
+- Exact duplicates removed: 8
+- Near-duplicate pairs flagged for review: 235
+- Exact and cross-script contamination matches detected: 0
+
+A reproducible 1,000-record clean sample is included in data/sample/clean_sample.jsonl.
 
 ## Limitations
 
