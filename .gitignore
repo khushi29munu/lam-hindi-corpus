@@ -6,3 +6,4 @@ data/raw/
 output/*.tmp
 data/processed/
 output/
+.pytest_cache/
