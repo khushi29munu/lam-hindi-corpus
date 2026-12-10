@@ -158,3 +158,46 @@ ordinary numerical information remains unchanged.
 
 Limitation: PII detection uses regular expressions for common formats and
 may not identify every possible representation of personal information.
+
+## Final Language Distribution
+
+The final corpus contains 10,213 documents:
+
+| Language | Documents | Percentage |
+|---|---:|---:|
+| Hindi (Devanagari) | 2,764 | 27.1% |
+| Hinglish (Latin script) | 7,449 | 72.9% |
+| Total | 10,213 | 100% |
+
+The corpus meets the minimum document-count requirement and the
+minimum requirement of 1,000 Hinglish documents.
+
+However, the corpus does not meet the target of containing mostly
+Hindi documents in Devanagari. This is a known limitation of the
+current source distribution.
+
+## Known Limitations
+
+1. The pipeline currently consumes preprocessed JSONL files rather
+   than directly processing the original raw CSV and compressed
+   Wikipedia XML files.
+
+2. Some Wikipedia source markup may remain in the extracted text.
+
+3. Near-duplicate pairs are flagged for manual review rather than
+   automatically removed.
+
+4. PII detection uses regular expressions for common formats and
+   may not identify every possible representation of personal data.
+
+5. Malformed input records are not currently reported through a
+   dedicated skipped-record count.
+
+## Future Improvements
+
+- Increase the proportion of Hindi Devanagari documents.
+- Add direct raw CSV and Wikipedia XML ingestion.
+- Improve markup and boilerplate removal.
+- Add more comprehensive near-duplicate contamination checks.
+- Track malformed records and skipped-record reasons.
+- Improve PII detection for additional Indian data formats.
