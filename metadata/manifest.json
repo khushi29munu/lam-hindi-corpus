@@ -1,0 +1,27 @@
+{
+  "project": "Indic Training Corpus Pipeline",
+  "sources": [
+    {
+      "name": "PHINC",
+      "publisher": "LingoIITGN",
+      "url": "https://huggingface.co/datasets/LingoIITGN/PHINC",
+      "raw_file": "data/raw/hinglish/PHINC.csv",
+      "processed_file": "data/processed/hinglish.jsonl",
+      "format": "CSV",
+      "language": "Hinglish",
+      "license": "CC BY 4.0",
+      "status": "Downloaded and converted"
+    },
+    {
+      "name": "Hindi Wikipedia",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://dumps.wikimedia.org/other/mediawiki_content_current/hiwiki/2026-12-01/xml/bzip2/",
+      "raw_file": "data/raw/wikipedia/hiwiki-2026-12-01.xml.bz2",
+      "processed_file": "data/processed/hindi_wikipedia.jsonl",
+      "format": "Compressed XML (BZ2)",
+      "language": "Hindi",
+      "license": "CC BY-SA and GFDL",
+      "status": "Downloaded and extracted (12,000 articles)"
+    }
+  ]
+}

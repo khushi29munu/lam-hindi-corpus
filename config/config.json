@@ -1,0 +1,27 @@
+{
+  "language": {
+    "allowed": [
+      "hi",
+      "hi-Latn"
+    ],
+    "devanagari_ratio": 0.5,
+    "latin_ratio": 0.5
+  },
+  "quality": {
+    "min_length": 10,
+    "min_letter_ratio": 0.5,
+    "max_repeated_characters": 10
+  },
+  "deduplication": {
+    "similarity_threshold": 0.7,
+    "num_perm": 128,
+    "shingle_size": 2
+  },
+  "evaluation": {
+    "size": 200,
+    "seed": 42
+  },
+  "pii": {
+    "enabled": true
+  }
+}

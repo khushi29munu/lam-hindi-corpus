@@ -1,0 +1,10 @@
+
+pandas
+pyarrow
+datasets
+huggingface_hub
+datasketch
+regex
+tqdm
+lxml
+indic-transliteration
