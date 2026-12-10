@@ -111,11 +111,19 @@ def run_pipeline(input_dir, output_dir, config_path="config/config.json"):
         for record in ledger
     }
 
+    # Ensure every ledger row has the required fields.
+    for record in ledger:
+        record["stage"] = "initial_checks"
+        record["dup_of"] = None
+
+    # Record exact duplicate decisions and their original document IDs.
     for duplicate in duplicates:
         doc_id = duplicate["document_id"]
         if doc_id in ledger_by_id:
             ledger_by_id[doc_id]["status"] = "rejected"
+            ledger_by_id[doc_id]["stage"] = "exact_deduplication"
             ledger_by_id[doc_id]["reason"] = duplicate["rejection_reason"]
+            ledger_by_id[doc_id]["dup_of"] = duplicate.get("duplicate_of")
 
     near_pairs = near_duplicate_pairs(
         unique_documents,

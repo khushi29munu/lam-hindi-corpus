@@ -133,3 +133,28 @@ The review shows a limitation: Wikipedia markup is retained by the current
 normalizer. Shared templates and boilerplate can therefore create false
 near-duplicate candidates. A future improvement would compare extracted
 article text after removing markup.
+
+## Final Pipeline Run and PII Validation
+
+Latest pipeline run:
+- Input documents: 25,738
+- Eligible documents: 10,221
+- Unique documents: 10,213
+- Training documents: 10,013
+- Evaluation documents: 200
+- Exact duplicates: 8
+- Near-duplicate pairs flagged for review: 236
+- Exact contamination candidates: 0
+- Cross-script contamination candidates: 0
+
+PII masking was tested for common Indian data formats:
+- Email addresses are replaced with `<EMAIL>`.
+- Indian mobile numbers are replaced with `<PHONE>`.
+- Aadhaar numbers are replaced with `<AADHAAR>`.
+- PAN numbers are replaced with `<PAN>`.
+
+A test containing a year, a price, and a population figure confirmed that
+ordinary numerical information remains unchanged.
+
+Limitation: PII detection uses regular expressions for common formats and
+may not identify every possible representation of personal information.

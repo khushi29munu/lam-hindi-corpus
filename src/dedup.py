@@ -4,7 +4,7 @@ from src.normalizer import comparison_key
 
 
 def exact_deduplicate(documents):
-    seen_hashes = set()
+    seen_hashes = {}
     unique_documents = []
     duplicates = []
 
@@ -14,7 +14,8 @@ def exact_deduplicate(documents):
         if not normalized:
             duplicates.append({
                 **document,
-                "rejection_reason": "empty_after_normalization"
+                "rejection_reason": "empty_after_normalization",
+                "duplicate_of": None
             })
             continue
 
@@ -25,10 +26,11 @@ def exact_deduplicate(documents):
         if fingerprint in seen_hashes:
             duplicates.append({
                 **document,
-                "rejection_reason": "exact_duplicate"
+                "rejection_reason": "exact_duplicate",
+                "duplicate_of": seen_hashes[fingerprint]
             })
         else:
-            seen_hashes.add(fingerprint)
+            seen_hashes[fingerprint] = document["document_id"]
             unique_documents.append(document)
 
     return unique_documents, duplicates
@@ -57,7 +59,6 @@ def near_duplicate_pairs(
         if not words:
             continue
 
-        # Use word-level shingles
         if len(words) < shingle_size:
             shingles = set(words)
         else:
