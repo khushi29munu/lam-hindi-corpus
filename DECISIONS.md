@@ -81,13 +81,55 @@ Likely bottlenecks include:
 
 For larger datasets, I would use distributed processing with Spark, partition data by source or document hash, use persistent storage such as Parquet, and maintain indexed fingerprints for deduplication and contamination checks.
 
-## 10. Remaining Work
+## 10. Results and Remaining Work
 
-- Complete Hindi Wikipedia data extraction.
-- Run the combined corpus through the complete pipeline.
-- Verify final language distribution and document counts.
-- Generate and inspect the 200-record evaluation set.
-- Review PII redaction and duplicate detection results.
-- Record final contamination counts and rejected matches.
-- Add source-specific license and attribution details.
-- Run final reproducibility and restart checks.
+### Completed pipeline run
+
+- PHINC: 13,738 Hinglish records converted from CSV.
+- Hindi Wikipedia: 12,000 articles extracted from the compressed XML dump.
+- Total input records: 25,738.
+- Eligible records: 10,221.
+- Unique records after exact deduplication: 10,213.
+- Training records: 10,013.
+- Held-out evaluation records: 200.
+- Exact duplicates removed: 8.
+- Near-duplicate pairs flagged for review: 235.
+- Exact contamination matches detected: 0.
+- Cross-script contamination candidates detected: 0.
+- Random clean sample: 1,000 records.
+
+### Known limitations and remaining work
+
+- Inspect near-duplicate pairs and document three borderline examples with decisions.
+- Review filtering examples to identify possible false positives.
+- Document one rejected contamination candidate if available; do not invent one.
+- Add final per-language counts for eligible and training records.
+- Near-duplicate train/evaluation contamination checking is not yet implemented.
+- PII detection is pattern-based and may miss unusual formats.
+- Wikipedia extraction retains some wiki markup.
+- Verify restart safety and run the pipeline on unfamiliar input.
+- Record actual time spent on the assignment.
+
+The current implementation is a working local prototype. Processing 2 TB would require distributed processing, partitioned storage and indexed deduplication rather than loading the corpus into memory.
+
+## 11. Near-Duplicate Review Examples
+
+The configured MinHash LSH similarity threshold is 0.70. Near-duplicate
+pairs are flagged for review rather than automatically deleted.
+
+Three observed examples:
+
+1. Badami Chalukya-related Wikipedia articles: flagged for review.
+   Keep both pending comparison of their actual article content.
+
+2. Ma Bu Ching-related Wikipedia text: similarity 0.7891.
+   Review manually; do not automatically remove based on similarity alone.
+
+3. John O'Hara and Clifton Fadiman Wikipedia articles: similarity 0.8594.
+   Keep both. Their shared writer infobox and category markup can inflate
+   similarity despite different subjects.
+
+The review shows a limitation: Wikipedia markup is retained by the current
+normalizer. Shared templates and boilerplate can therefore create false
+near-duplicate candidates. A future improvement would compare extracted
+article text after removing markup.
